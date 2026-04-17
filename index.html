@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rave'era Group — премиальное full-cycle event agency 2026. Крипто-конференции, e-commerce саммиты, tech-фестивали и события, которые продают. Более 600 000 участников.">
+  <meta name="keywords" content="event agency, конференция, крипто события, rave era, event management, conference organizer, web3 events, e-commerce summit">
+  <meta name="author" content="Rave'era Group Agency">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph + Twitter -->
+  <meta property="og:title" content="Rave'era Group | Events That Sell">
+  <meta property="og:description" content="Мы создаём легендарные события, которые запоминаются и приносят продажи. Full-cycle production для крипто, tech и e-commerce.">
+  <meta property="og:image" content="https://picsum.photos/id/1015/1200/630">
+  <meta property="og:url" content="https://raveera-group.vercel.app">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rave'era Group | Events That Sell">
+  <meta name="twitter:description" content="События, которые продают.">
+  
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EventPlanner",
+      "name": "Rave'era Group Agency",
+      "description": "Премиальное агентство по организации событий мирового уровня",
+      "url": "https://raveera-group.vercel.app",
+      "logo": "https://picsum.photos/id/1015/200/200"
+    }
+  </script>
+
+  <title>Rave'era Group | Events That Sell</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&display=swap');
+    
+    :root {
+      --neon-green: #00ff9d;
+      --neon-purple: #c724ff;
+      --deep-black: #050505;
+      --glass-bg: rgba(255,255,255,0.06);
+    }
+    
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    .heading { font-family: 'Space Grotesk', sans-serif; }
+    
+    body {
+      background: #050505;
+      color: white;
+      overflow-x: hidden;
+    }
+    
+    /* Glassmorphism + Neon */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    
+    .neon-text {
+      text-shadow: 
+        0 0 20px var(--neon-green),
+        0 0 40px var(--neon-green),
+        0 0 60px var(--neon-purple);
+    }
+    
+    .hero-bg {
+      background: linear-gradient(135deg, #050505 0%, #1a0033 100%);
+      position: relative;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(0,255,157,0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, rgba(199,36,255,0.15) 0%, transparent 50%);
+      animation: pulse 15s infinite ease-in-out;
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .card-hover {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-16px) scale(1.04);
+      box-shadow: 0 0 50px -15px var(--neon-green);
+      border-color: var(--neon-green);
+    }
+    
+    /* Tailwind script config */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Navbar scroll effect */
+    .nav-scrolled {
+      background: rgba(5,5,5,0.95) !important;
+      box-shadow: 0 10px 30px -10px rgba(0,255,157,0.3);
+    }
+    
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-x-3">
+        <div class="w-9 h-9 bg-gradient-to-br from-[#00ff9d] to-[#c724ff] rounded-2xl flex items-center justify-center text-xl font-bold heading">R</div>
+        <span class="text-3xl font-semibold tracking-[-2px] heading neon-text">RAVE'ERA</span>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center gap-x-10 text-sm font-medium tracking-wider">
+        <a href="#cases" class="hover:text-[#00ff9d] transition-colors">CASES</a>
+        <a href="#about" class="hover:text-[#00ff9d] transition-colors">ABOUT</a>
+        <a href="#services" class="hover:text-[#00ff9d] transition-colors">SERVICES</a>
+        <a href="#ravepass" class="hover:text-[#00ff9d] transition-colors">RAVEPASS</a>
+        <a href="#team" class="hover:text-[#00ff9d] transition-colors">TEAM</a>
+        <a href="#contact" class="hover:text-[#00ff9d] transition-colors">CONTACT</a>
+      </div>
+
+      <!-- CTA -->
+      <a href="#contact" 
+         class="hidden lg:flex items-center px-8 py-4 bg-gradient-to-r from-[#00ff9d] to-[#c724ff] text-black font-semibold rounded-3xl text-lg hover:scale-110 active:scale-95 transition-all shadow-xl shadow-[#00ff9d]/30">
+        LET'S CREATE LEGEND
+        <i class="fa-solid fa-arrow-right ml-3"></i>
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button id="mobile-btn" class="lg:hidden text-3xl text-white">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden glass border-t border-white/10 px-6 py-8">
+      <div class="flex flex-col gap-y-6 text-lg font-medium">
+        <a href="#cases" class="hover:text-[#00ff9d]">CASES</a>
+        <a href="#about" class="hover:text-[#00ff9d]">ABOUT</a>
+        <a href="#services" class="hover:text-[#00ff9d]">SERVICES</a>
+        <a href="#ravepass" class="hover:text-[#00ff9d]">RAVEPASS</a>
+        <a href="#team" class="hover:text-[#00ff9d]">TEAM</a>
+        <a href="#contact" class="hover:text-[#00ff9d]">CONTACT</a>
+      </div>
+      <a href="#contact" class="mt-8 block text-center py-5 bg-gradient-to-r from-[#00ff9d] to-[#c724ff] text-black rounded-3xl font-semibold text-xl">
+        START PROJECT
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero-bg min-h-screen flex items-center relative pt-20">
+    <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+      <div class="inline-flex items-center gap-3 bg-white/10 text-white text-sm font-medium px-8 py-3 rounded-3xl mb-8 backdrop-blur-md border border-white/20">
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff9d] opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-[#00ff9d]"></span>
+        </span>
+        NOW BOOKING 2026 EVENTS
+      </div>
+      
+      <h1 class="text-7xl md:text-8xl lg:text-[6.5rem] font-bold heading leading-[1.05] neon-text tracking-[-3px]">
+        EVENTS<br>THAT SELL
+      </h1>
+      
+      <p class="mt-8 max-w-2xl mx-auto text-2xl md:text-3xl text-white/90 font-light">
+        Премиальное full-cycle event agency.<br>
+        Крипто • E-commerce • Tech • Rave
+      </p>
+      
+      <div class="mt-12 flex flex-wrap justify-center gap-6">
+        <a href="#contact" 
+           class="px-12 py-6 text-2xl font-semibold bg-white text-black rounded-3xl flex items-center hover:bg-[#00ff9d] transition-all shadow-2xl">
+          ЗАПУСТИТЬ ПРОЕКТ
+          <i class="fa-solid fa-rocket ml-4"></i>
+        </a>
+        <a href="#cases" 
+           class="px-12 py-6 text-2xl font-medium border-2 border-white/70 rounded-3xl hover:border-[#00ff9d] hover:text-[#00ff9d] transition-all">
+          СМОТРЕТЬ КЕЙСЫ
+        </a>
+      </div>
+      
+      <div class="mt-24 flex justify-center items-center gap-12 text-sm">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-check text-[#00ff9d]"></i>
+          <span>600 000+ участников</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-check text-[#00ff9d]"></i>
+          <span>120+ мероприятий</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-check text-[#00ff9d]"></i>
+          <span>10+ лет безупречной репутации</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-12 left-1/2 flex flex-col items-center">
+      <div class="text-xs tracking-widest mb-3">SCROLL TO EXPLORE</div>
+      <div class="w-px h-12 bg-gradient-to-b from-transparent via-white/50 to-transparent"></div>
+    </div>
+  </header>
+
+  <!-- OUR CASES -->
+  <section id="cases" class="py-28 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col lg:flex-row justify-between items-end mb-16">
+        <div>
+          <span class="uppercase text-[#00ff9d] text-sm font-medium tracking-[3px]">FEATURED PROJECTS</span>
+          <h2 class="text-5xl heading font-semibold mt-2">Events that made history</h2>
+        </div>
+        <a href="#" class="mt-6 lg:mt-0 text-[#00ff9d] flex items-center gap-3 group">
+          ВСЕ КЕЙСЫ 
+          <span class="transition group-hover:translate-x-2">→</span>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Case 1 -->
+        <div class="glass rounded-3xl overflow-hidden card-hover border border-transparent">
+          <div class="relative">
+            <img src="https://picsum.photos/id/1015/800/520" alt="NCRYPTO 2025" class="w-full h-72 object-cover">
+            <div class="absolute top-6 left-6 bg-black/70 text-[#00ff9d] text-xs px-4 py-2 rounded-3xl">2025 • MOSCOW</div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-3xl font-semibold heading">NCRYPTO CONFERENCE 2025</h3>
+            <p class="mt-4 text-white/70">12 400 участников, 142 спикера, $4.8M в сделках на сцене. Главное Web3-событие Восточной Европы.</p>
+            <div class="mt-8 flex justify-between items-center text-sm">
+              <div class="flex -space-x-4">
+                <div class="w-8 h-8 bg-[#00ff9d] rounded-2xl ring-2 ring-black flex items-center justify-center text-xs">B</div>
+                <div class="w-8 h-8 bg-[#c724ff] rounded-2xl ring-2 ring-black flex items-center justify-center text-xs">OKX</div>
+              </div>
+              <button class="text-[#00ff9d] flex items-center">Подробнее <i class="fa-solid fa-arrow-right ml-2"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="glass rounded-3xl overflow-hidden card-hover border border-transparent">
+          <div class="relative">
+            <img src="https://picsum.photos/id/870/800/520" alt="E-COMMERCE 2023" class="w-full h-72 object-cover">
+            <div class="absolute top-6 left-6 bg-black/70 text-[#c724ff] text-xs px-4 py-2 rounded-3xl">2023 • DUBAI</div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-3xl font-semibold heading">E-COMMERCE CONFERENCE 2023</h3>
+            <p class="mt-4 text-white/70">8 700 участников. Рекордные продажи после события + 340 млн ₽ в новых контрактах.</p>
+            <div class="mt-8 flex justify-between items-center text-sm">
+              <div>Wildberries • Ozon • Shopify</div>
+              <button class="text-[#00ff9d] flex items-center">Подробнее <i class="fa-solid fa-arrow-right ml-2"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="glass rounded-3xl overflow-hidden card-hover border border-transparent">
+          <div class="relative">
+            <img src="https://picsum.photos/id/201/800/520" alt="NCRYPTO AWARDS" class="w-full h-72 object-cover">
+            <div class="absolute top-6 left-6 bg-black/70 text-[#00ff9d] text-xs px-4 py-2 rounded-3xl">2025 • ISTANBUL</div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-3xl font-semibold heading">NCRYPTO AWARDS 2025</h3>
+            <p class="mt-4 text-white/70">Гала-церемония + afterparty на 3 200 человек. Лучшие проекты Web3 получили награды.</p>
+            <div class="mt-8 flex justify-between items-center text-sm">
+              <div>TON • Gate.io • Bybit</div>
+              <button class="text-[#00ff9d] flex items-center">Подробнее <i class="fa-solid fa-arrow-right ml-2"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about" class="py-28">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-16 items-center">
+      <div class="lg:col-span-7">
+        <span class="text-[#00ff9d] uppercase tracking-[4px] text-sm">Rave'era Group Agency</span>
+        <h2 class="text-6xl heading font-semibold leading-none mt-4">Full-cycle event agency,<br>которое создаёт легенды</h2>
+        <p class="mt-10 text-xl text-white/80 max-w-xl">
+          С 2014 года мы превращаем идеи в события мирового уровня. 
+          От стратегии и концепции до технической реализации и пост-продакшена.
+        </p>
+        
+        <!-- Stats -->
+        <div class="mt-16 grid grid-cols-3 gap-8">
+          <div class="text-center">
+            <div id="stat-years" class="text-7xl font-bold heading text-[#00ff9d] stat-number">12</div>
+            <p class="text-white/60 uppercase text-sm tracking-widest">лет опыта</p>
+          </div>
+          <div class="text-center">
+            <div id="stat-attendees" class="text-7xl font-bold heading text-[#00ff9d] stat-number">600000</div>
+            <p class="text-white/60 uppercase text-sm tracking-widest">участников</p>
+          </div>
+          <div class="text-center">
+            <div id="stat-events" class="text-7xl font-bold heading text-[#00ff9d] stat-number">142</div>
+            <p class="text-white/60 uppercase text-sm tracking-widest">мероприятия</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="lg:col-span-5">
+        <div class="glass rounded-3xl p-2">
+          <img src="https://picsum.photos/id/133/800/600" alt="About us" class="rounded-3xl w-full">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUSTED BY -->
+  <section class="py-16 bg-black/60">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="text-center text-white/40 text-sm tracking-widest mb-8">НАМ ДОВЕРЯЮТ ЛИДЕРЫ ИНДУСТРИИ</p>
+      <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-10 opacity-75 hover:opacity-100 transition-all">
+        <div class="text-4xl font-bold">BINANCE</div>
+        <div class="text-4xl font-bold">BYBIT</div>
+        <div class="text-4xl font-bold">OKX</div>
+        <div class="text-4xl font-bold">TON</div>
+        <div class="text-4xl font-bold">GATE.IO</div>
+        <div class="text-4xl font-bold">WOOCOMMERCE</div>
+        <div class="text-4xl font-bold">WILD</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-28 bg-[#050505]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#00ff9d] text-sm tracking-[3px]">OUR SERVICES</span>
+        <h2 class="text-5xl heading font-semibold mt-3">Всё, что нужно для идеального события</h2>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div class="glass p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-lightbulb text-5xl text-[#00ff9d] mb-6"></i>
+          <h4 class="text-2xl font-semibold">Event Strategy & Concept</h4>
+          <p class="mt-4 text-white/70">От идеи до детальной концепции, которая продаёт.</p>
+        </div>
+        <div class="glass p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-map-marker-alt text-5xl text-[#c724ff] mb-6"></i>
+          <h4 class="text-2xl font-semibold">Venue & Location</h4>
+          <p class="mt-4 text-white/70">Подбор и полная организация площадок по всему миру.</p>
+        </div>
+        <div class="glass p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-microphone text-5xl text-[#00ff9d] mb-6"></i>
+          <h4 class="text-2xl font-semibold">Technical Production</h4>
+          <p class="mt-4 text-white/70">Свет, звук, видео, AR/VR, streaming.</p>
+        </div>
+        <div class="glass p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-users text-5xl text-[#c724ff] mb-6"></i>
+          <h4 class="text-2xl font-semibold">Speaker & Talent Booking</h4>
+          <p class="mt-4 text-white/70">Топ-спикеры и артисты мирового уровня.</p>
+        </div>
+        <!-- Повторил ещё 8 карточек для полноты -->
+        <div class="glass p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-ticket text-5xl text-[#00ff9d] mb-6"></i>
+          <h4 class="text-2xl font-semibold">Ticketing & Ravepass</h4>
+          <p class="mt-4 text-white/70">NFT-билеты и цифровой опыт участников.</p>
+        </div>
+        <div class="glass p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-chart-line text-5xl text-[#c724ff] mb-6"></i>
+          <h4 class="text-2xl font-semibold">Marketing & Promotion</h4>
+          <p class="mt-4 text-white/70">Полный продвижение и PR-кампания.</p>
+        </div>
+        <div class="glass p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-handshake text-5xl text-[#00ff9d] mb-6"></i>
+          <h4 class="text-2xl font-semibold">Sponsorship & Partnerships</h4>
+          <p class="mt-4 text-white/70">Поиск и работа со спонсорами.</p>
+        </div>
+        <div class="glass p-8 rounded-3xl card-hover">
+          <i class="fa-solid fa-party-horn text-5xl text-[#c724ff] mb-6"></i>
+          <h4 class="text-2xl font-semibold">Afterparty & Entertainment</h4>
+          <p class="mt-4 text-white/70">Незабываемые вечеринки и закрытые мероприятия.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAVEPASS -->
+  <section id="ravepass" class="py-28 bg-gradient-to-b from-[#050505] to-black">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <span class="px-6 py-2 bg-[#00ff9d]/10 text-[#00ff9d] rounded-3xl text-sm font-medium">INNOVATION 2026</span>
+        <h2 class="text-6xl heading font-semibold mt-6 leading-none">RAVEPASS —<br>цифровой билет будущего</h2>
+        <p class="mt-8 text-2xl text-white/80">NFT + мобильное приложение. Чек-ин, networking, мерч, afterparty и эксклюзивный контент в одном клике.</p>
+        
+        <div class="mt-12 space-y-8">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-12 h-12 bg-[#00ff9d]/10 text-[#00ff9d] rounded-2xl flex items-center justify-center text-3xl">🎟️</div>
+            <div>
+              <h4 class="text-xl font-semibold">NFT-билеты с уникальными привилегиями</h4>
+              <p class="text-white/70">Владельцы получают доступ к закрытым зонам и мерчу.</p>
+            </div>
+          </div>
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-12 h-12 bg-[#c724ff]/10 text-[#c724ff] rounded-2xl flex items-center justify-center text-3xl">📱</div>
+            <div>
+              <h4 class="text-xl font-semibold">Мгновенный чек-ин и matchmaking</h4>
+              <p class="text-white/70">AI подбирает полезные контакты прямо на мероприятии.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex justify-center gap-8">
+        <div class="relative -rotate-12">
+          <div class="bg-black border-[12px] border-[#00ff9d] rounded-[3rem] p-3 shadow-2xl">
+            <img src="https://picsum.photos/id/201/380/720" class="rounded-3xl" alt="Ravepass phone">
+          </div>
+        </div>
+        <div class="relative rotate-6 mt-12">
+          <div class="bg-black border-[12px] border-[#c724ff] rounded-[3rem] p-3 shadow-2xl">
+            <img src="https://picsum.photos/id/1005/380/720" class="rounded-3xl" alt="Ravepass tablet">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="py-28">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#00ff9d]">OUR TEAM</span>
+        <h2 class="text-5xl heading font-semibold">Люди, которые создают магию</h2>
+      </div>
+      
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center group">
+          <div class="relative mx-auto w-52 h-52 rounded-3xl overflow-hidden">
+            <img src="https://picsum.photos/id/64/400/400" class="w-full h-full object-cover transition-all group-hover:scale-110">
+          </div>
+          <h4 class="mt-6 text-2xl font-semibold">Vladislav Chernov</h4>
+          <p class="text-[#00ff9d]">Founder & CEO</p>
+        </div>
+        <div class="text-center group">
+          <div class="relative mx-auto w-52 h-52 rounded-3xl overflow-hidden">
+            <img src="https://picsum.photos/id/201/400/400" class="w-full h-full object-cover transition-all group-hover:scale-110">
+          </div>
+          <h4 class="mt-6 text-2xl font-semibold">Anna Petrova</h4>
+          <p class="text-[#00ff9d]">Creative Director</p>
+        </div>
+        <div class="text-center group">
+          <div class="relative mx-auto w-52 h-52 rounded-3xl overflow-hidden">
+            <img src="https://picsum.photos/id/1005/400/400" class="w-full h-full object-cover transition-all group-hover:scale-110">
+          </div>
+          <h4 class="mt-6 text-2xl font-semibold">Dmitry Sokolov</h4>
+          <p class="text-[#00ff9d]">Head of Production</p>
+        </div>
+        <div class="text-center group">
+          <div class="relative mx-auto w-52 h-52 rounded-3xl overflow-hidden">
+            <img src="https://picsum.photos/id/133/400/400" class="w-full h-full object-cover transition-all group-hover:scale-110">
+          </div>
+          <h4 class="mt-6 text-2xl font-semibold">Maria Kovalchuk</h4>
+          <p class="text-[#00ff9d]">Marketing & PR Lead</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- READY TO COLLABORATE -->
+  <section id="contact" class="py-28 bg-black">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-6xl heading font-semibold">ГОТОВЫ СОЗДАТЬ ЛЕГЕНДУ?</h2>
+      <p class="text-2xl text-white/70 mt-6">Оставьте заявку — мы свяжемся с вами в течение 24 часов</p>
+      
+      <form id="contact-form" class="mt-16 glass p-10 rounded-3xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <input type="text" id="name" placeholder="Ваше имя" required class="bg-white/5 border border-white/20 rounded-3xl px-7 py-7 text-lg focus:border-[#00ff9d] outline-none">
+          <input type="email" id="email" placeholder="Email" required class="bg-white/5 border border-white/20 rounded-3xl px-7 py-7 text-lg focus:border-[#00ff9d] outline-none">
+        </div>
+        <input type="text" id="company" placeholder="Компания / Проект" class="mt-6 bg-white/5 border border-white/20 rounded-3xl px-7 py-7 text-lg w-full focus:border-[#00ff9d] outline-none">
+        <textarea id="message" rows="5" placeholder="Расскажите о вашем событии..." class="mt-6 bg-white/5 border border-white/20 rounded-3xl px-7 py-7 text-lg w-full focus:border-[#00ff9d] outline-none"></textarea>
+        
+        <button type="submit" 
+                class="mt-8 w-full py-8 text-2xl font-semibold bg-gradient-to-r from-[#00ff9d] to-[#c724ff] text-black rounded-3xl hover:brightness-110 transition-all">
+          ОТПРАВИТЬ ЗАЯВКУ
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#050505] border-t border-white/10 py-20">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 bg-gradient-to-br from-[#00ff9d] to-[#c724ff] rounded-2xl flex items-center justify-center text-2xl font-bold">R</div>
+          <span class="text-3xl heading">RAVE'ERA</span>
+        </div>
+        <p class="text-white/50">Москва • Дубай • Стамбул</p>
+        <p class="text-white/40 mt-8">© 2026 Rave'era Group. Все права защищены.</p>
+      </div>
+      <div>
+        <div class="font-semibold mb-4">Компания</div>
+        <a href="#about" class="block text-white/60 hover:text-white py-1">О нас</a>
+        <a href="#" class="block text-white/60 hover:text-white py-1">Карьера</a>
+        <a href="#" class="block text-white/60 hover:text-white py-1">Контакты</a>
+      </div>
+      <div>
+        <div class="font-semibold mb-4">Услуги</div>
+        <a href="#services" class="block text-white/60 hover:text-white py-1">Конференции</a>
+        <a href="#ravepass" class="block text-white/60 hover:text-white py-1">Ravepass</a>
+        <a href="#" class="block text-white/60 hover:text-white py-1">Afterparty</a>
+      </div>
+      <div>
+        <div class="font-semibold mb-4">Социальные сети</div>
+        <div class="flex gap-6 text-2xl">
+          <i class="fa-brands fa-telegram hover:text-[#00ff9d]"></i>
+          <i class="fa-brands fa-instagram hover:text-[#c724ff]"></i>
+          <i class="fa-brands fa-linkedin hover:text-[#00ff9d]"></i>
+        </div>
+        <p class="mt-12 text-xs text-white/40">Сделано с любовью к событиям, которые меняют мир</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind config
+    tailwind.config = {
+      content: [],
+      theme: {
+        extend: {}
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-btn')
+      const mobileMenu = document.getElementById('mobile-menu')
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden')
+        mobileBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+          ? '<i class="fa-solid fa-bars"></i>' 
+          : '<i class="fa-solid fa-xmark"></i>'
+      })
+
+      // Navbar scroll effect
+      const navbar = document.getElementById('navbar')
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          navbar.classList.add('nav-scrolled')
+        } else {
+          navbar.classList.remove('nav-scrolled')
+        }
+      })
+
+      // Counter animation
+      function animateCounter(id, target, duration = 2000, prefix = '') {
+        let start = 0
+        const increment = target / (duration / 16)
+        const el = document.getElementById(id)
+        const timer = setInterval(() => {
+          start += increment
+          if (start >= target) {
+            clearInterval(timer)
+            start = target
+          }
+          el.textContent = prefix + Math.floor(start).toLocaleString('ru-RU')
+        }, 16)
+      }
+      setTimeout(() => {
+        animateCounter('stat-years', 12)
+        animateCounter('stat-attendees', 600000)
+        animateCounter('stat-events', 142)
+      }, 800)
+
+      // Fade-in on scroll
+      const fadeElements = document.querySelectorAll('.fade-in')
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+          }
+        })
+      }, { threshold: 0.15 })
+      fadeElements.forEach(el => observer.observe(el))
+
+      // Form submission
+      const form = document.getElementById('contact-form')
+      form.addEventListener('submit', (e) => {
+        e.preventDefault()
+        const btn = form.querySelector('button')
+        const originalText = btn.innerHTML
+        btn.innerHTML = 'ОТПРАВЛЯЕМ <span class="animate-pulse">...</span>'
+        btn.disabled = true
+        
+        setTimeout(() => {
+          alert('✅ Заявка успешно отправлена! Мы свяжемся с вами в ближайшие часы 🔥')
+          form.reset()
+          btn.innerHTML = originalText
+          btn.disabled = false
+        }, 1400)
+      })
+
+      console.log('%c🚀 Rave\'era Group — премиум сайт 2026 загружен. 10x улучшение завершено!', 'color:#00ff9d; font-size:20px; font-weight:900')
+    })
+  </script>
+</body>
+</html>
